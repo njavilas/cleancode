@@ -1,0 +1,93 @@
+### Variables
+@baseUrl = http://localhost:8080
+@apiUrl = {{baseUrl}}/api/contactos
+
+### Health Check
+GET {{apiUrl}}/health
+
+### Get All Contacts
+GET {{apiUrl}}
+
+### Create Contact
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "name": "John",
+  "lastName": "Doe",
+  "phone": "+1234567890",
+  "email": "john.doe@email.com",
+  "address": "123 Main St, New York"
+}
+
+### Create Contact with Builder Pattern (Java example)
+# ContactRequestDto.builder()
+#     .name("Jane")
+#     .lastName("Smith")
+#     .phone("+1987654321")
+#     .email("jane.smith@email.com")
+#     .address("456 Oak Ave, Los Angeles")
+#     .build()
+
+### Get Contact by ID
+GET {{apiUrl}}/1
+
+### Search Contacts
+GET {{apiUrl}}/search?term=John
+
+### Update Contact
+PUT {{apiUrl}}/1
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "lastName": "Doe",
+  "phone": "+1234567890",
+  "email": "john.updated@email.com",
+  "address": "123 Updated St, New York"
+}
+
+### Delete Contact
+DELETE {{apiUrl}}/1
+
+### Advanced QueryDSL Examples
+
+### Dynamic Query - Search by multiple criteria
+GET {{apiUrl}}/query/dynamic?name=John&active=true
+
+### Search with Builder Pattern (Java example)
+# ContactSearchDto.builder()
+#     .name("John")
+#     .active(true)
+#     .page(0)
+#     .size(10)
+#     .build()
+
+### Search by email domain
+GET {{apiUrl}}/query/email-domain/email.com
+
+### Find contacts with phone
+GET {{apiUrl}}/query/with-phone
+
+### Paginated search
+GET {{apiUrl}}/query/paginated?searchTerm=John&page=0&size=5
+
+### Count contacts with email
+GET {{apiUrl}}/count/with-email
+
+### Error Handling Examples
+
+### Test validation error - Invalid email
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "invalid-email"
+}
+
+### Test not found error
+GET {{apiUrl}}/999
+
+### Test invalid parameter type
+GET {{apiUrl}}/invalid-id
